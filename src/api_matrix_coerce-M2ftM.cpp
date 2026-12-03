@@ -26,7 +26,7 @@ using namespace Rcpp;
 typedef Eigen::SparseMatrix<double> SpMat;
 typedef Eigen::Map<Eigen::MatrixXd> MapMatd;
 typedef Eigen::Map<Eigen::MatrixXi> MapMati;
-typedef Eigen::MappedSparseMatrix<double> MSpMat;
+typedef Eigen::Map<Eigen::SparseMatrix<double>> MSpMat;
 
 template <typename TT>
 SEXP do_MAT2ftM_ ( SEXP XX_ ){

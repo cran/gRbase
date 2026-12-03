@@ -39,7 +39,7 @@
 using namespace Rcpp;
 
 typedef Eigen::SparseMatrix<double> SpMat;
-typedef Eigen::MappedSparseMatrix<double> MSpMat;
+typedef Eigen::Map<Eigen::SparseMatrix<double>> MSpMat;
 typedef Eigen::Map<Eigen::MatrixXd> MapMatd;
 typedef Eigen::Triplet<double> T;
 typedef Rcpp::NumericVector   numVec;

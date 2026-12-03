@@ -1,156 +1,180 @@
 <!DOCTYPE html>
-<html>
+<html lang="en-US">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+<meta name="generator" content="litedown 1.0">
 <title>Array operations with the gRbase package</title>
 <style type="text/css">
-/**
- * Prism.s theme ported from highlight.js's xcode style
- */
-pre code {
-  padding: 1em;
+:root {
+  --accent: steelblue;
+  --muted-bg: #f8f8f8;
+  --border-color: #eee;
+  --rule-color: #666;
 }
-.token.comment {
-  color: #007400;
-}
-.token.punctuation {
-  color: #999;
-}
-.token.tag,
-.token.selector {
-  color: #aa0d91;
-}
-.token.boolean,
-.token.number,
-.token.constant,
-.token.symbol {
-  color: #1c00cf;
-}
-.token.property,
-.token.attr-name,
-.token.string,
-.token.char,
-.token.builtin {
-  color: #c41a16;
-}
-.token.inserted {
-  background-color: #ccffd8;
-}
-.token.deleted {
-  background-color: #ffebe9;
-}
-.token.operator,
-.token.entity,
-.token.url,
-.language-css .token.string,
-.style .token.string {
-  color: #9a6e3a;
-}
-.token.atrule,
-.token.attr-value,
-.token.keyword {
-  color: #836c28;
-}
-.token.function,
-.token.class-name {
-  color: #DD4A68;
-}
-.token.regex,
-.token.important,
-.token.variable {
-  color: #5c2699;
-}
-.token.important,
-.token.bold {
-  font-weight: bold;
-}
-.token.italic {
-  font-style: italic;
-}
-</style>
-<style type="text/css">
 body {
   font-family: sans-serif;
-  max-width: 800px;
+  max-width: 50em;
   margin: auto;
   padding: 1em;
   line-height: 1.5;
-  box-sizing: border-box;
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
 }
-body, .footnotes, code { font-size: .9em; }
+.abstract, .footnotes, footer, #refs, div:has(> .caption) { font-size: .9em; }
 li li { font-size: .95em; }
-*, *:before, *:after {
-  box-sizing: inherit;
-}
+ul:has(li > input[type="checkbox"]) { list-style: none; padding-left: 1em; }
+*, :before, :after { box-sizing: border-box; }
+a { color: var(--accent); }
 pre, img { max-width: 100%; }
-pre, pre:hover {
-  white-space: pre-wrap;
-  word-break: break-all;
+pre {
+  white-space: pre-wrap; word-break: break-word;
+  code { display: block; padding: 1em; overflow-x: auto; }
 }
-pre code {
-  display: block;
-  overflow-x: auto;
+:not(pre, th) > code, code[class], div > .caption { background: var(--muted-bg); }
+pre > code:is(:not([class]), .language-plain, .language-none, .plain), .box, .figure, .table { background: inherit; border: 1px solid var(--border-color); }
+pre > code {
+  &.message { border-color: #9eeaf9; }
+  &.warning { background: #fff3cd; border-color: #fff3cd; }
+  &.error { background: #f8d7da; border-color: #f8d7da; }
 }
-code { font-family: 'DejaVu Sans Mono', 'Droid Sans Mono', 'Lucida Console', Consolas, Monaco, monospace; }
-:not(pre) > code, code[class] { background-color: #F8F8F8; }
-code.language-undefined, pre > code:not([class]) {
-  background-color: inherit;
-  border: 1px solid #eee;
+.fenced-chunk { border-left: 1px solid var(--rule-color); }
+.code-fence {
+  opacity: .4;
+  border: 1px dashed var(--rule-color);
+  border-left: 2px solid;
+  &:hover { opacity: inherit; }
 }
+.box, .figure, .table, table { margin: 1em auto; }
+div > .caption { padding: 1px 1em; }
+.figure { p:has(img, svg), pre:has(svg) { text-align: center; } }
+.flex-col { display: flex; justify-content: space-between; }
 table {
-  margin: auto;
-  border-top: 1px solid #666;
+  &:only-child:not(.table > *) { margin: auto; }
+  th, td { padding: 5px; font-variant-numeric: tabular-nums; }
+  &:not([class]) {
+    thead, tfoot, tr:nth-child(even) { background: var(--muted-bg); }
+    thead th { border-bottom: 1px solid #ddd; }
+    border-top: 1px solid var(--rule-color);
+    border-bottom: 1px solid var(--rule-color);
+  }
 }
-table thead th { border-bottom: 1px solid #ddd; }
-th, td { padding: 5px; }
-thead, tfoot, tr:nth-child(even) { background: #eee; }
 blockquote {
   color: #666;
   margin: 0;
-  padding-left: 1em;
-  border-left: 0.5em solid #eee;
+  padding: 1px 1em;
+  border-left: .5em solid var(--border-color);
 }
 hr, .footnotes::before { border: 1px dashed #ddd; }
 .frontmatter { text-align: center; }
-#TOC .numbered li { list-style: none; }
-#TOC .numbered { padding-left: 0; }
-#TOC .numbered ul { padding-left: 1em; }
-table, .body h2 { border-bottom: 1px solid #666; }
-.body .appendix, .appendix ~ h2 { border-bottom-style: dashed; }
-.footnote-ref a::before { content: "["; }
-.footnote-ref a::after { content: "]"; }
-section.footnotes::before {
-  content: "";
-  display: block;
-  max-width: 20em;
+#TOC {
+  a { text-decoration: none; }
+  ul { list-style: none; padding-left: 1em; }
+  & > ul { padding: 0; columns: 18em; }
+  ul ul { border-left: 1px solid lightsteelblue; }
 }
-
-@media print {
-  body {
-    font-size: 12pt;
-    max-width: 100%;
+article h2 { border-bottom: 1px solid var(--rule-color); }
+.appendix ~ h2 { border-bottom-style: dashed; }
+.main-number::after { content: "."; }
+span[class^="ref-number-"] { font-weight: bold; }
+.ref-number-fig::after, .ref-number-tab::after { content: ":"; }
+.cross-ref-chp::before { content: "Chapter "; }
+.cross-ref-sec::before { content: "Section "; }
+.cross-ref-apd::before { content: "Appendix "; }
+.cross-ref-fig::before, .ref-number-fig::before { content: "Figure "; }
+.cross-ref-tab::before, .ref-number-tab::before { content: "Table "; }
+.cross-ref-eqn::before, .MathJax_ref:has(mjx-mtext > mjx-c + mjx-c)::before { content: "Equation "; }
+.abstract, #refs {
+  &::before { display: block; margin: 1em auto; font-weight: bold; }
+}
+.abstract::before { content: "Abstract"; text-align: center; }
+#refs::before { content: "Bibliography"; font-size: 1.5em; }
+.ref-paren-open::before { content: "("; }
+.ref-paren-close::after { content: ")"; }
+.ref-semicolon::after { content: "; "; }
+.ref-and::after { content: " and "; }
+.ref-et-al::after { content: " et al."; font-style: italic; }
+.footnote-ref a {
+  &::before { content: "["; }
+  &::after { content: "]"; }
+}
+section.footnotes {
+  margin-top: 2em;
+  &::before { content: ""; display: block; max-width: 20em; }
+}
+.fade {
+  background: repeating-linear-gradient(135deg, white, white 30px, #ddd 32px, #ddd 32px);
+  opacity: 0.6;
+}
+@media (prefers-color-scheme: dark) {
+  :is(html, img, video, iframe) {
+    &:not(.no-invert, .no-invert *), .no-invert:not(&) { filter: invert(1); }
   }
-  tr, img { page-break-inside: avoid; }
+  body { background: #ededed; }
 }
-@media only screen and (min-width: 992px) {
-  pre { white-space: pre; }
+@media print {
+  body { max-width: 100%; }
+  tr, img { break-inside: avoid; }
+}
+@media only screen and (min-width: 62em) {
+  body:not(.pagesjs) pre:has(.line-numbers):not(:hover) { white-space: pre; }
 }
 </style>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex/dist/katex.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@xiee/utils@1.16.11/css/prism-xcode.min.css">
 </head>
 <body>
-<div class="frontmatter">
+<header class="frontmatter">
 <div class="title"><h1>Array operations with the gRbase package</h1></div>
 <div class="author"><h2>Søren Højsgaard</h2></div>
-<div class="date"><h3></h3></div>
-</div>
-<div class="body">
-<h1 id="introduction">Introduction</h1>
+
+</header>
+<main>
+<article class="">
+<nav id="TOC">
+<ul class="numbered">
+<li><a href="#chp:introduction"><span class="section-number main-number">1</span> Introduction</a>
+<ul>
+<li><a href="#sec:arrays-tables-in-r"><span class="section-number">1.1</span> Arrays/tables in R</a></li>
+<li><a href="#sec:cross-classified-data-contingency-tables"><span class="section-number">1.2</span> Cross classified data - contingency tables</a></li>
+<li><a href="#sec:defining-arrays"><span class="section-number">1.3</span> Defining arrays</a></li>
+</ul>
+</li>
+<li><a href="#chp:operations-on-arrays"><span class="section-number main-number">2</span> Operations on arrays</a>
+<ul>
+<li><a href="#sec:normalizing-an-array"><span class="section-number">2.1</span> Normalizing an array</a></li>
+<li><a href="#sec:subsetting-an-array-slicing"><span class="section-number">2.2</span> Subsetting an array – slicing</a></li>
+<li><a href="#sec:collapsing-and-inflating-arrays-tabmarg-and-tabexpand"><span class="section-number">2.3</span> Collapsing and inflating arrays - tabMarg() and tabExpand()</a></li>
+<li><a href="#sec:permuting-an-array-tabperm"><span class="section-number">2.4</span> Permuting an array – tabPerm()</a></li>
+<li><a href="#sec:equality-tabequal"><span class="section-number">2.5</span> Equality - tabEqual()</a></li>
+<li><a href="#sec:aligning-tabalign"><span class="section-number">2.6</span> Aligning - tabAlign()</a></li>
+<li><a href="#sec:multiplication-addition-etc"><span class="section-number">2.7</span> Multiplication, addition etc:  (+), (-), (*), (/)</a></li>
+<li><a href="#sec:an-array-as-a-probability-density-tabdist"><span class="section-number">2.8</span> An array as a probability density - tabDist()</a></li>
+<li><a href="#sec:miscellaneous-tabslicemult"><span class="section-number">2.9</span> Miscellaneous - tabSliceMult()</a></li>
+</ul>
+</li>
+<li><a href="#chp:examples"><span class="section-number main-number">3</span> Examples</a>
+<ul>
+<li><a href="#sec:a-bayesian-network"><span class="section-number">3.1</span> A Bayesian network</a></li>
+<li><a href="#sec:iterative-proportional-scaling-ips"><span class="section-number">3.2</span> Iterative Proportional Scaling (IPS)</a></li>
+</ul>
+</li>
+<li><a href="#chp:some-low-level-functions"><span class="section-number main-number">4</span> Some low level functions</a>
+<ul>
+<li><a href="#sec:cell2entry-and-entry2cell"><span class="section-number">4.1</span> cell2entry and entry2cell</a></li>
+<li><a href="#sec:next-cell"><span class="section-number">4.2</span> next_cell()</a></li>
+<li><a href="#sec:next-cell-slice-and-slice2entry"><span class="section-number">4.3</span> next_cell_slice() and slice2entry()</a></li>
+<li><a href="#sec:fact-grid-factorial-grid"><span class="section-number">4.4</span> fact_grid() - factorial grid</a></li>
+</ul>
+</li>
+<li><a href="#chp:more-about-slicing"><span class="section-number main-number">5</span> More about slicing</a></li>
+</ul>
+</nav>
+<h1 id="chp:introduction"><span class="section-number main-number">1</span> Introduction</h1>
 <p>This note describes some operations on arrays in R. These operations
 have been implemented to facilitate implementation of graphical models
 and Bayesian networks in R.</p>
-<h2 id="arrays-tables-in-r">Arrays/tables in R</h2>
+<h2 id="sec:arrays-tables-in-r"><span class="section-number">1.1</span> Arrays/tables in R</h2>
 <p>The documentation of R states the following about arrays:
 <em>An array in R can have one, two or more dimensions. It is simply
 a vector which is stored with additional attributes giving the
@@ -158,7 +182,7 @@ dimensions (attribute “dim”) and optionally names for those
 dimensions (attribute “dimnames”).  A two-dimensional array is the
 same thing as a matrix.  One-dimensional arrays often look like
 vectors, but may be handled differently by some functions.</em></p>
-<h2 id="cross-classified-data-contingency-tables">Cross classified data - contingency tables</h2>
+<h2 id="sec:cross-classified-data-contingency-tables"><span class="section-number">1.2</span> Cross classified data - contingency tables</h2>
 <p>Arrays appear for example in connection with cross classified data. The array
 hec  below is an excerpt of the HairEyeColor  array in R:</p>
 <pre><code class="language-r">hec &lt;- c(32, 53, 11, 50, 10, 25, 36, 66, 9, 34, 5, 29) 
@@ -203,7 +227,7 @@ is.named.array()</p>
 <pre><code class="language-r">is.named.array(hec)
 #&gt; [1] TRUE
 </code></pre>
-<h2 id="defining-arrays">Defining arrays</h2>
+<h2 id="sec:defining-arrays"><span class="section-number">1.3</span> Defining arrays</h2>
 <p>Another way is to use tabNew() from gRbase. This function is flexible wrt the input; for example:</p>
 <pre><code class="language-r">dn &lt;- list(Hair=c(&quot;Black&quot;, &quot;Brown&quot;), Eye=~Brown:Blue:Hazel, Sex=~Male:Female)
 counts &lt;- c(32, 53, 11, 50, 10, 25, 36, 66, 9, 34, 5, 29)
@@ -233,13 +257,13 @@ z6 |&gt; flat()
 #&gt; 3    1   2   1 0.180
 #&gt; 4    2   2   1 0.820
 </code></pre>
-<h1 id="operations-on-arrays">Operations on arrays</h1>
+<h1 id="chp:operations-on-arrays"><span class="section-number main-number">2</span> Operations on arrays</h1>
 <p>In the following we shall denote the dimnames
 (or variables) of the array \code{hec} by \(H\), \(E\) and \(S\) and we let \((h,e,s)\)
 denote a configuration of these variables. The contingency table above
 shall be denoted by \(T_{HES}\) and we shall refer to the
 \((h,e,s)\)-entry of \(T_{HES}\) as \(T_{HES}(h,e,s)\).</p>
-<h2 id="normalizing-an-array">Normalizing an array</h2>
+<h2 id="sec:normalizing-an-array"><span class="section-number">2.1</span> Normalizing an array</h2>
 <p>Normalize an array with  \rr{tabNormalize()}
 Entries of an array can be normalized to sum to one in two ways:</p>
 <ol>
@@ -254,7 +278,7 @@ example:</li>
 #&gt; 3    1   2   1 0.180
 #&gt; 4    2   2   1 0.820
 </code></pre>
-<h2 id="subsetting-an-array-slicing">Subsetting an array – slicing</h2>
+<h2 id="sec:subsetting-an-array-slicing"><span class="section-number">2.2</span> Subsetting an array – slicing</h2>
 <p>We can subset arrays (this will also be called ``slicing’’) in
 different ways. Notice that the result is not necessarily an
 array. Slicing can be done using standard R code or using \rr{tabSlice}.
@@ -312,16 +336,18 @@ t3 |&gt; flat()
 #&gt; 2 Black  Blue Female    9
 #&gt; 3 Black Hazel Female    5
 </code></pre>
-<h2 id="collapsing-and-inflating-arrays-tabmarg-and-tabexpand">Collapsing and inflating arrays - tabMarg() and tabExpand()</h2>
+<h2 id="sec:collapsing-and-inflating-arrays-tabmarg-and-tabexpand"><span class="section-number">2.3</span> Collapsing and inflating arrays - tabMarg() and tabExpand()</h2>
 <p>Collapsing: The \(HE\)–marginal array \(T_{HE}\) of \(T_{HES}\) is  the array with
 values
-\begin{displaymath} T_{HE}(h,e) = \sum_s T_{HES}(h,e,s) \end{displaymath}
+\begin{displaymath}
+T_{HE}(h,e) = \sum_s T_{HES}(h,e,s)
+\end{displaymath}
 Inflating: The ``opposite’’ operation is to extend an array. For example, we can
 extend \(T_{HE}\) to have a third dimension, e.g.\ \code{Sex}. That is
-`kr\begin{displaymath}
+\begin{displaymath}
 \tilde T_{SHE}(s,h,e) = T_{HE}(h,e)
-\end{displaymath}kr`
-so `kr(\tilde T_{SHE}(s,h,e))kr` is constant as a function of `kr(s)kr`.</p>
+\end{displaymath}
+so \(\tilde T_{SHE}(s,h,e)\) is constant as a function of \(s\).</p>
 <p>With gRbase  we can collapse arrays with:</p>
 <pre><code class="language-r">he &lt;- tabMarg(hec, c(&quot;Hair&quot;, &quot;Eye&quot;))
 he
@@ -398,7 +424,7 @@ he %a^% extra.dim
 #&gt;   Black   136   40    30
 #&gt;   Brown   238  168   108
 </code></pre>
-<h2 id="permuting-an-array-tabperm">Permuting an array – tabPerm()</h2>
+<h2 id="sec:permuting-an-array-tabperm"><span class="section-number">2.4</span> Permuting an array – tabPerm()</h2>
 <p>A reorganization of the table can be made with tabPerm() (similar
 to aperm()), but tabPerm() allows for a formula and for variable abbreviation:</p>
 <pre><code class="language-r">tabPerm(hec, ~Eye:Sex:Hair) |&gt; flat()
@@ -474,7 +500,7 @@ tabPerm(hec, c(&quot;Ey&quot;, &quot;Se&quot;, &quot;Ha&quot;))
 #&gt;   Blue    50     34
 #&gt;   Hazel   25     29
 </code></pre>
-<h2 id="equality-tabequal">Equality - tabEqual()</h2>
+<h2 id="sec:equality-tabequal"><span class="section-number">2.5</span> Equality - tabEqual()</h2>
 <p>Two arrays are defined to be identical 1) if they have the same dimnames
 and 2) if, possibly after a permutation, all values are identical (up to
 a small numerical difference):</p>
@@ -486,7 +512,7 @@ tabEqual(hec, hec2)
 hec %a==% hec2
 #&gt; [1] TRUE
 </code></pre>
-<h2 id="aligning-tabalign">Aligning - tabAlign()</h2>
+<h2 id="sec:aligning-tabalign"><span class="section-number">2.6</span> Aligning - tabAlign()</h2>
 <p>We can align one array according to the ordering of another:</p>
 <pre><code class="language-r">hec2 &lt;- tabPerm(hec, 3:1)
 tabAlign(hec2, hec)
@@ -520,7 +546,7 @@ tabAlign(hec2, dimnames(hec))
 #&gt;   Black    36    9     5
 #&gt;   Brown    66   34    29
 </code></pre>
-<h2 id="multiplication-addition-etc">Multiplication, addition etc:  \(+\), \(-\), \(*\), \(/\)</h2>
+<h2 id="sec:multiplication-addition-etc"><span class="section-number">2.7</span> Multiplication, addition etc:  \(+\), \(-\), \(*\), \(/\)</h2>
 <p>The product of two arrays \(T_{HE}\) and \(T_{HS}\) is defined to be the array
 \(\tilde T_{HES}\) with entries
 $$
@@ -641,7 +667,7 @@ tabListMult(list(he, hs, es))
 #&gt;   Black  471648  17200  7650
 #&gt;   Brown 1444422 303408 99144
 </code></pre>
-<h2 id="an-array-as-a-probability-density-tabdist">An array as a probability density - tabDist()</h2>
+<h2 id="sec:an-array-as-a-probability-density-tabdist"><span class="section-number">2.8</span> An array as a probability density - tabDist()</h2>
 <p>If an array consists of non–negative numbers then it may be regarded as an
 (unnormalized) discrete multivariate density. With this view, the following
 examples should be self explanatory:</p>
@@ -670,7 +696,7 @@ tabDist(hec, marg=~Hair, cond=~Sex)
 #&gt;   Black 0.293  0.279
 #&gt;   Brown 0.707  0.721
 </code></pre>
-<h2 id="miscellaneous-tabslicemult">Miscellaneous - tabSliceMult()</h2>
+<h2 id="sec:miscellaneous-tabslicemult"><span class="section-number">2.9</span> Miscellaneous - tabSliceMult()</h2>
 <p>Multiply values in a slice by some number and all other values by
 another number:</p>
 <pre><code class="language-r">tabSliceMult(es, list(Sex=&quot;Female&quot;), val=10, comp=0)
@@ -680,15 +706,22 @@ another number:</p>
 #&gt;   Blue     0    430
 #&gt;   Hazel    0    340
 </code></pre>
-<h1 id="examples">Examples</h1>
-<h2 id="a-bayesian-network">A Bayesian network</h2>
+<h1 id="chp:examples"><span class="section-number main-number">3</span> Examples</h1>
+<h2 id="sec:a-bayesian-network"><span class="section-number">3.1</span> A Bayesian network</h2>
 <p>A classical example of a Bayesian network is the ``sprinkler
 example’’, see e.g.<br />
 (<a href="https://en.wikipedia.org/wiki/Bayesian_network">https://en.wikipedia.org/wiki/Bayesian_network</a>):
-\begin{quote} \em Suppose that there are two events which could cause grass to be wet: either the sprinkler is on or it is raining. Also, suppose that the rain has a direct effect on the use of the sprinkler (namely that when it rains, the sprinkler is usually not turned on). Then the situation can be modeled with a Bayesian network. \end{quote}</p>
-<p>We specify conditional probabilities \(p&amp;reg;\), \(p(s|r)\) and \(p(w|s,r)\)
+\begin{quote}
+\em
+Suppose that there are two events which could cause grass to be wet:
+either the sprinkler is on or it is raining. Also, suppose that the
+rain has a direct effect on the use of the sprinkler (namely that
+when it rains, the sprinkler is usually not turned on). Then the
+situation can be modeled with a Bayesian network.
+\end{quote}</p>
+<p>We specify conditional probabilities \(p(r)\), \(p(s|r)\) and \(p(w|s,r)\)
 as follows
-(notice that the vertical conditioning bar ($|$) is indicated by the
+(notice that the vertical conditioning bar (\(|\)) is indicated by the
 horizontal underscore:</p>
 <pre><code class="language-r">yn &lt;- c(&quot;y&quot;,&quot;n&quot;)
 lev &lt;- list(rain=yn, sprinkler=yn, wet=yn)
@@ -713,7 +746,7 @@ w_sr |&gt; flat()
 #&gt; 3   y         n    y 0.80
 #&gt; 4   n         n    y 0.20
 </code></pre>
-<p>The joint distribution \(p(r,s,w)=p&amp;reg;p(s|r)p(w|s,r)\) can be obtained
+<p>The joint distribution \(p(r,s,w)=p(r)p(s|r)p(w|s,r)\) can be obtained
 with tabProd():</p>
 <pre><code class="language-r">joint &lt;- tabProd(r, s_r, w_sr); joint |&gt; flat()
 #&gt;   wet sprinkler rain    Freq
@@ -747,7 +780,7 @@ tabDist(x, marg=~rain)
 #&gt;     y     n 
 #&gt; 0.358 0.642
 </code></pre>
-<h2 id="iterative-proportional-scaling-ips">Iterative Proportional Scaling (IPS)</h2>
+<h2 id="sec:iterative-proportional-scaling-ips"><span class="section-number">3.2</span> Iterative Proportional Scaling (IPS)</h2>
 <p>We consider the \(3\)–way \code{lizard} data from \grbase:</p>
 <pre><code class="language-r">data(lizard, package=&quot;gRbase&quot;)
 lizard |&gt; flat()
@@ -764,7 +797,11 @@ $$
 $$
 If we let \(n(d,h,s)\) denote the observed counts, the likelihood
 equations are: Find \(m(d,h,s)\) such that
-\begin{aligned} m(d,h)=n(d,h), \quad m(d,s)=n(d,s), \quad m(h,s)=n(h,s) \end{aligned}
+\begin{aligned}
+m(d,h)=n(d,h), \quad
+m(d,s)=n(d,s), \quad
+m(h,s)=n(h,s)
+\end{aligned}
 where \(m(d,h)=\sum_s m(d,h.s)\) etc.
 The updates are as follows: For the first term we have</p>
 <p>$$
@@ -821,7 +858,7 @@ fm2$fit |&gt; flat()
 #&gt; 3  &lt;=4 &lt;=4.75   anoli 85.2
 #&gt; 4   &gt;4 &lt;=4.75   anoli 35.8
 </code></pre>
-<h1 id="some-low-level-functions">Some low level functions</h1>
+<h1 id="chp:some-low-level-functions"><span class="section-number main-number">4</span> Some low level functions</h1>
 <p>For e.g.\ a \(2\times 3 \times 2\) array, the entries are such that the first
 variable varies fastest so the ordering of the cells are \((1,1,1)\),
 \((2,1,1)\), \((1,2,1)\), \((2,2,1)\), \((1,3,1)\) and so on. To find the value
@@ -858,7 +895,7 @@ cell2name(c(2,3,1), dimnames(hec))
 #&gt; [1] &quot;Brown&quot; &quot;Hazel&quot; &quot;Male&quot;
 </code></pre>
 <p>\subsection{\code{cell2entry()}, \code{entry2cell()} and \code{next_cell()} }</p>
-<h2 id="cell2entry-and-entry2cell">cell2entry and entry2cell</h2>
+<h2 id="sec:cell2entry-and-entry2cell"><span class="section-number">4.1</span> cell2entry and entry2cell</h2>
 <p>The map from a cell to the corresponding
 entry is provided by \rr{cell2entry()}. The reverse operation, going
 from an entry to a cell (which is much less needed) is provided by
@@ -868,7 +905,7 @@ from an entry to a cell (which is much less needed) is provided by
 entry2cell(6, dim=c(2, 3, 2))
 #&gt; [1] 2 3 1
 </code></pre>
-<h2 id="next-cell">next_cell()</h2>
+<h2 id="sec:next-cell"><span class="section-number">4.2</span> next_cell()</h2>
 <p>Given a cell, say \(i=(2,3,1)\) in a \(2\times 3\times 2\) array we often want to find the next cell in
 the table following the convention that the first factor varies
 fastest, that is \((1,1,2)\). This is provided by
@@ -876,7 +913,7 @@ next_cell().</p>
 <pre><code class="language-r">next_cell(c(2,3,1), dim=c(2, 3, 2))
 #&gt; [1] 1 1 2
 </code></pre>
-<h2 id="next-cell-slice-and-slice2entry">next_cell_slice() and slice2entry()</h2>
+<h2 id="sec:next-cell-slice-and-slice2entry"><span class="section-number">4.3</span> next_cell_slice() and slice2entry()</h2>
 <p>Given that we look at cells for which for which the index in dimension \(2\) is at level \(3\) (that is
 Eye=Hazel), i.e.\ cells of the form \((j,3,l)\). Given such a
 cell, what is then the next cell that also satisfies this
@@ -910,7 +947,7 @@ lapply(lapply(r, entry2cell, c( 2, 3, 2 )),
 #&gt; [[4]]
 #&gt; [1] &quot;Brown&quot;  &quot;Hazel&quot;  &quot;Female&quot;
 </code></pre>
-<h2 id="fact-grid-factorial-grid">fact_grid() - factorial grid</h2>
+<h2 id="sec:fact-grid-factorial-grid"><span class="section-number">4.4</span> fact_grid() - factorial grid</h2>
 <p>Using the operations above we can obtain the combinations of the
 factors as a matrix:</p>
 <pre><code class="language-r">head( fact_grid( c(2, 3, 2) ), 6 )
@@ -934,7 +971,7 @@ function \code{expand.grid} (but \code{factGrid} is faster)</p>
 #&gt; 6    2    3    1
 </code></pre>
 <p>\appendix</p>
-<h1 id="more-about-slicing">More about slicing</h1>
+<h1 id="chp:more-about-slicing"><span class="section-number main-number">5</span> More about slicing</h1>
 <p>Slicing using standard R code can be done as follows:</p>
 <pre><code class="language-r">hec[, 2:3, ]  |&gt; flat()  ## A 2 x 2 x 2 array
 #&gt;    Hair   Eye  Sex Freq
@@ -1003,9 +1040,12 @@ tabSlice(hec, slice=list(1, 1), margin=c(1, 3), drop=FALSE)
 #&gt; Hair    Brown Blue Hazel
 #&gt;   Black    32   11    10
 </code></pre>
-</div>
+
+</article>
+</main>
+<script src="https://cdn.jsdelivr.net/combine/npm/katex@0.19.1/dist/katex.min.js,npm/katex@0.19.1/dist/contrib/auto-render.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/@xiee/utils@1.16.11/js/render-katex.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/components/prism-core.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/plugins/autoloader/prism-autoloader.min.js" defer></script>
-<script src="https://cdn.jsdelivr.net/combine/npm/katex/dist/katex.min.js,npm/katex/dist/contrib/auto-render.min.js,npm/@xiee/utils/js/render-katex.js" defer></script>
 </body>
 </html>

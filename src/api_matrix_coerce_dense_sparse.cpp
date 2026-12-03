@@ -14,7 +14,7 @@ typedef Eigen::Map<Eigen::MatrixXi> MapMati;
 typedef Eigen::SparseMatrix<double> SpMatd;
 typedef Eigen::SparseMatrix<double> SpMat;
 typedef Eigen::SparseMatrix<int> SpMati;
-typedef Eigen::MappedSparseMatrix<double> MSpMat;
+typedef Eigen::Map<Eigen::SparseMatrix<double>> MSpMat;
 
 #ifndef BEGIN_RCPP
 #define BEGIN_RCPP

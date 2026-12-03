@@ -26,7 +26,7 @@ using namespace Rcpp;
 #define END_RCPP
 #endif
 
-typedef Eigen::MappedSparseMatrix<double> MSpMat;
+typedef Eigen::Map<Eigen::SparseMatrix<double>> MSpMat;
 typedef Eigen::Map<Eigen::MatrixXd> MapMatd;
 typedef Eigen::Map<Eigen::MatrixXi> MapMati;
 

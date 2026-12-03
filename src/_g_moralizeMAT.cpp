@@ -19,7 +19,7 @@
 
 using namespace Rcpp;
 
-typedef Eigen::MappedSparseMatrix<double> MSpMat;
+typedef Eigen::Map<Eigen::SparseMatrix<double>> MSpMat;
 typedef Eigen::SparseMatrix<double> SpMat;
 
 SEXP do_moralize_sp ( SEXP XX_){

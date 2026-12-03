@@ -98,7 +98,7 @@ SEXP do_triangulate_elo ( SEXP X_, SEXP ELO_ ){
       if (pp) Rcout << "X: " << X << std::flush;
     }
     active_.coeffRef(v) = 0;
-    active_.prune(0);
+    active_.prune(0.0, 0.0);
     if (pp) Rf_PrintValue(wrap(X));
     //print(wrap(anbr_));
 

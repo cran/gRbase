@@ -225,7 +225,7 @@ myplot(ug3, layout=lay);
 myplot(ug32, layout=lay)
 
 ## ----eval=F-------------------------------------------------------------------
-#  adj(moralize(dag0), "e")
+# adj(moralize(dag0), "e")
 
 ## -----------------------------------------------------------------------------
 ug4 <- graph.formula(a -- b:c, c--b:d, e -- a:d) 
@@ -239,7 +239,7 @@ ug4.2 <- add.edges(ug4.2, 1+c(0,1, 0,2, 0,4, 1,2, 2,3, 3,4))
 ug4.2
 
 ## ----eval=F-------------------------------------------------------------------
-#  myplot(ug4, layout=layout.graphopt)
+# myplot(ug4, layout=layout.graphopt)
 
 ## -----------------------------------------------------------------------------
 ug4$layout   <- layout.graphopt(ug4)
@@ -257,8 +257,8 @@ V(ug5)[!discrete]$color <- "red"
 plot(ug5)
 
 ## ----eval=F-------------------------------------------------------------------
-#  xy <- tkplot.getcoords(2)
-#  plot(g, layout=xy)
+# xy <- tkplot.getcoords(2)
+# plot(g, layout=xy)
 
 ## -----------------------------------------------------------------------------
 layout.fruchterman.reingold(ug4)

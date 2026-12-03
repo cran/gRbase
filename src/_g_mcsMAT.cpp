@@ -14,7 +14,7 @@ using namespace Eigen;
 using namespace std;
 using Eigen::Map;
 
-typedef Eigen::MappedSparseMatrix<double> MSpMat;
+typedef Eigen::Map<Eigen::SparseMatrix<double>> MSpMat;
 typedef Eigen::SparseMatrix<double> SpMat;
 typedef Eigen::Map<Eigen::MatrixXi> MapMati;
 typedef Eigen::Map<Eigen::MatrixXd> MapMatd;
